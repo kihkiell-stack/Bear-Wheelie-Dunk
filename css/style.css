@@ -1,0 +1,394 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: #18181b;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#wrap {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  background: #bae6fd;
+  border: 4px solid #111;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#hud {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 10px;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.bar-card {
+  background: rgba(15, 23, 42, 0.82);
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #fff;
+  width: 190px;
+  transition: transform 0.1s, border-color 0.15s;
+}
+
+.bar-card.clickable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.bar-card.clickable:active,
+.bar-card.clickable.active {
+  transform: translateY(2px);
+  border-color: #38bdf8;
+}
+
+.bar-card.danger {
+  border-color: #ef4444;
+  animation: shakeWarn 0.25s infinite alternate;
+}
+
+@keyframes shakeWarn {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+.bar-head {
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bar-track {
+  width: 100%;
+  height: 13px;
+  background: #1e293b;
+  border: 1px solid #000;
+}
+
+#foodBar {
+  width: 100%;
+  height: 100%;
+  background: #22c55e;
+}
+
+.bal-track {
+  position: relative;
+  width: 100%;
+  height: 13px;
+  background: linear-gradient(
+    90deg,
+    #ef4444 0%,
+    #eab308 25%,
+    #22c55e 40%,
+    #22c55e 60%,
+    #eab308 75%,
+    #ef4444 100%
+  );
+  border: 1px solid #000;
+}
+
+#balPin {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 8px;
+  height: 13px;
+  background: #fff;
+  border: 2px solid #111;
+  transform: translateX(-50%);
+}
+
+.pill {
+  background: rgba(15, 23, 42, 0.82);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+button.pill {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.btn-blue {
+  background: #0284c7;
+}
+
+.btn-blue:hover {
+  background: #0369a1;
+}
+
+.btn-orange {
+  background: #f59e0b;
+  color: #111;
+  border-color: #111;
+}
+
+.btn-orange:hover {
+  background: #fbbf24;
+}
+
+.pedal {
+  position: absolute;
+  bottom: 16px;
+  width: 125px;
+  height: 78px;
+  border: 3px solid #111;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #111;
+}
+
+.pedal:active,
+.pedal.active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #111;
+}
+
+.pedal.left {
+  left: 20px;
+  background: #dc2626;
+}
+
+.pedal.right {
+  right: 20px;
+  background: #16a34a;
+}
+
+.shoot-panel {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 3px solid #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  text-align: center;
+  color: #fff;
+  width: 340px;
+  z-index: 5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.shoot-title {
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #fbbf24;
+  letter-spacing: 0.5px;
+}
+
+.aim-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+
+.ang-readout {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.mini-btn {
+  background: #334155;
+  color: #fff;
+  border: 2px solid #94a3b8;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mini-btn:active {
+  background: #0284c7;
+  border-color: #fff;
+}
+
+.shoot-meter {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  background: #1e293b;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+#shootFill {
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+}
+
+.modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.dialog {
+  background: #fffdf7;
+  border: 4px solid #111;
+  border-radius: 10px;
+  padding: 24px 28px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+}
+
+.dialog.wide {
+  max-width: 480px;
+}
+
+.dialog h1,
+.dialog h2 {
+  margin-bottom: 8px;
+  font-size: 26px;
+  color: #ea580c;
+}
+
+.txt-green {
+  color: #16a34a !important;
+}
+
+.txt-red {
+  color: #dc2626 !important;
+}
+
+.dialog p {
+  color: #334155;
+  font-size: 14px;
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.stat-line {
+  font-size: 17px !important;
+  color: #111 !important;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #111;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #111;
+}
+
+.btn.green {
+  background: #16a34a;
+}
+
+.btn.blue {
+  background: #0284c7;
+}
+
+.btn.orange {
+  background: #ea580c;
+  width: 100%;
+  font-size: 14px;
+}
+
+.btn.gray {
+  background: #64748b;
+}
+
+.lvl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.lvl-item {
+  background: #f1f5f9;
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 10px 8px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #111;
+}
+
+.lvl-item:hover {
+  background: #fef08a;
+}
+
+.lvl-item.active {
+  background: #16a34a;
+  color: #fff;
+}
+
+.lvl-item small {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  margin-top: 3px;
+}
+

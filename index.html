@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beruang Sirkus Sepeda Roda Satu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="cv" width="960" height="540"></canvas>
+
+    <header id="hud">
+      <div class="hud-left">
+        <div class="bar-card">
+          <div class="bar-head">
+            <span>ENERGI</span>
+            <span id="foodPct">100%</span>
+          </div>
+          <div class="bar-track">
+            <div id="foodBar"></div>
+          </div>
+        </div>
+
+        <div id="balBox" class="bar-card clickable">
+          <div class="bar-head">
+            <span>SEIMBANGKAN</span>
+            <span id="balTxt">AMAN</span>
+          </div>
+          <div class="bal-track">
+            <div id="balPin"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="lvlBtn" class="pill btn-blue">LEVEL <span id="lvlVal">1</span>/5 ▾</button>
+        <div class="pill"><span id="distVal">0</span>/<span id="targetDistVal">180</span>m</div>
+        <button id="soundBtn" class="pill btn-orange">MUSIK: ON</button>
+      </div>
+    </header>
+
+    <div id="driveControls">
+      <button id="btnBrake" class="pedal left">REM<br>[A / ⬅]</button>
+      <button id="btnGas" class="pedal right">KAYUH<br>[D / ➔]</button>
+    </div>
+
+    <div id="shootBox" class="shoot-panel hidden">
+      <div class="shoot-title">ATUR SUDUT & TAHAN LEMPAR!</div>
+      <div class="aim-row">
+        <button id="btnAngDown" class="mini-btn">⬇ RENDAH</button>
+        <span class="ang-readout">SUDUT: <b id="angVal">52°</b></span>
+        <button id="btnAngUp" class="mini-btn">⬆ TINGGI</button>
+      </div>
+      <div class="shoot-meter">
+        <div id="shootFill"></div>
+      </div>
+      <button id="btnShoot" class="btn orange">🏀 TAHAN & LEPAS LEMPAR [SPASI]</button>
+    </div>
+
+    <div id="startModal" class="modal">
+      <div class="dialog">
+        <h1>BERUANG SIRKUS BASKET</h1>
+        <p>Naiki <b>sepeda roda satu</b> sambil memutar bola basket di ujung jari! Sampai di <b>FINISH</b>, atur sudut dan kekuatan lemparanmu ke dalam ring!</p>
+        <div class="actions">
+          <button id="startBtn" class="btn green">MULAI MAIN</button>
+          <button id="openSelectBtn" class="btn blue">PILIH LEVEL</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="levelModal" class="modal hidden">
+      <div class="dialog wide">
+        <h2>PILIH LEVEL</h2>
+        <div id="levelGrid" class="lvl-grid"></div>
+        <button id="closeLvlBtn" class="btn gray" style="margin-top: 14px;">TUTUP</button>
+      </div>
+    </div>
+
+    <div id="winModal" class="modal hidden">
+      <div class="dialog">
+        <h1 id="winTitle" class="txt-green">MASUK RING!</h1>
+        <p id="winMsg">Atraksi sirkus yang sempurna!</p>
+        <div class="actions">
+          <button id="prevWinBtn" class="btn blue">⬅ SEBELUMNYA</button>
+          <button id="nextBtn" class="btn green">LEVEL BERIKUTNYA ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="overModal" class="modal hidden">
+      <div class="dialog">
+        <h1 id="overTitle" class="txt-red">TERGELINCIR!</h1>
+        <p id="overMsg">Beruang jatuh dari sepeda roda satu.</p>
+        <p class="stat-line">Jarak: <b id="finalDist">0</b>/<b id="finalTarget">180</b>m</p>
+        <div class="actions">
+          <button id="prevOverBtn" class="btn blue">⬅ SEBELUMNYA</button>
+          <button id="retryBtn" class="btn green">ULANGI [ENTER]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
